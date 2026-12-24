@@ -6,6 +6,8 @@ A habit game on a snakes and ladders board. Keep your habits for a week and you 
 
 Then you can try to cheat.
 
+**[Play it](https://rung-xvi0.onrender.com)** (free hosting, so the first load can take up to a minute)
+
 ## Why I rebuilt it
 
 This began as a game I worked on with a team. Going back to it, I found three bugs you'd never notice by playing it normally, so I rewrote it from scratch in a way that rules them out.
@@ -13,10 +15,10 @@ This began as a game I worked on with a team. Going back to it, I found three bu
 | What you do | Team version | Rung |
 |---|---|---|
 | Keep claiming the gifts from one 7-day streak, 70 times | pays 2,450 points | pays 245 |
-| Click a 15-point gift 200 times, 20 at once | pays about 20 times | pays once |
+| Click a 15-point gift 200 times, 20 at once | pays 13 to 20 times | pays once |
 | End the week twice | wrongly drops 2,400 of 3,000 players | the second try is refused |
 
-The buttons at the bottom of the page run these on the server, against the old logic and a copy of your own game. The old logic is a small rewrite of the original's steps (`rung/cheats.py`). In the first two, every trip to the database has a 2 ms pause in both versions, as if it were on another machine, so the exact number of double payments varies a little.
+The buttons at the bottom of the page run these on the server, against the old logic and a copy of your own game. The old logic is a small rewrite of the original's steps (`rung/cheats.py`). In the first two, every trip to the database has a 2 ms pause in both versions, as if it were on another machine, so the exact number of double payments varies with how busy the server is.
 
 ## How it stays fair
 
