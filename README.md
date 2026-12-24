@@ -8,9 +8,9 @@ Then you can try to cheat.
 
 ## Why I rebuilt it
 
-An earlier version of this game had three bugs you'd never notice by playing it normally. I found them by reading the code, and rewrote the game so they can't happen.
+This began as a game I worked on with a team. Going back to it, I found three bugs you'd never notice by playing it normally, so I rewrote it from scratch in a way that rules them out.
 
-| What you do | Earlier version | Rung |
+| What you do | Team version | Rung |
 |---|---|---|
 | Keep claiming the gifts from one 7-day streak, 70 times | pays 2,450 points | pays 245 |
 | Click a 15-point gift 200 times, 20 at once | pays about 20 times | pays once |
