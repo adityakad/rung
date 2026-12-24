@@ -1,1 +1,81 @@
-<h1>Rung</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rung: good weeks climb, lazy weeks get eaten</title>
+<meta name="description" content="A habit game on a snakes and ladders board. Compete with 2,999 simulated players, then try to cheat.">
+<meta name="theme-color" content="#ec1163">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@500;700;800&family=Rozha+One&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game">
+  <header class="top">
+    <h1>Rung</h1>
+    <p>Good weeks climb the ladder. Lazy weeks get eaten.</p>
+  </header>
+
+  <section class="board" aria-label="The board">
+    <canvas id="board" role="img" aria-label="A snakes and ladders board with 3,000 players on it"></canvas>
+    <p class="banner" id="banner" role="status"></p>
+  </section>
+
+  <section class="you" aria-label="Your week">
+    <div class="now">
+      <p id="when">Setting up the board</p>
+      <h2 id="where">Everyone's finding their squares.</h2>
+      <p id="fate"></p>
+    </div>
+
+    <div class="habits" id="habits"></div>
+
+    <div class="clock" id="clock">
+      <button id="next" class="go" type="button">Next day</button>
+      <button id="keep" type="button">Keep at it <span>till Sunday</span></button>
+      <button id="skip" type="button">Slack off <span>till Sunday</span></button>
+    </div>
+
+    <div class="gifts">
+      <h3 id="gift-title">Streak gifts</h3>
+      <ol id="gifts"></ol>
+    </div>
+
+    <div class="pair">
+      <div class="bingo">
+        <h3>Bingo</h3>
+        <ol id="bingo"></ol>
+        <p>A line pays 25. The whole card pays 50 more.</p>
+      </div>
+      <div class="group">
+        <h3>Your group</h3>
+        <ol id="group" tabindex="0" aria-label="Your group of 30, ranked"></ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="cheat" aria-labelledby="cheat-title">
+  <div class="wide">
+    <div class="cheat__intro">
+      <h2 id="cheat-title">Now try to cheat</h2>
+      <p>The first version of this game paid out ten times too much. These buttons attack its old logic and a copy of your own game, for real, on the server.</p>
+    </div>
+    <div class="cheats" id="cheats"></div>
+    <p class="books" id="books" role="status"></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wide">
+    <p>You're playing in a practice world of your own, where you control the calendar. The other 2,999 players are simulated, and they follow the same rules as you.</p>
+    <button id="again" type="button">Start a new season</button>
+  </div>
+</footer>
+<div class="pops" id="pops" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
