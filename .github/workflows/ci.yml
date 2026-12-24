@@ -1,0 +1,35 @@
+name: Checks
+
+# Render waits for these to pass before it deploys (autoDeployTrigger in render.yaml).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt pytest==9.0.2 httpx==0.28.1
+      - name: Make the simulated players
+        run: python -m rung.people
+      - name: Tests
+        run: python -m pytest -q
+      - name: Start it for real, play a week and try to cheat
+        run: |
+          uvicorn rung.server:app --port 8000 &
+          for i in $(seq 30); do curl -sf localhost:8000/healthz && break; sleep 1; done
+          curl -sf localhost:8000/ | grep -q "Rung"
+          id=$(curl -sf -X POST localhost:8000/api/worlds | python -c 'import json,sys; print(json.load(sys.stdin)["id"])')
+          post() { curl -sf "localhost:8000/api/worlds/$id/$1" -H 'content-type: application/json' -d "$2"; }
+          post cheat/storm '{}' | python -c 'import json,sys; r=json.load(sys.stdin); print(r); assert r["new"]["paid"] == 15 < r["old"]["paid"]'
+          post week '{"day":21,"keep":true}' | python -c 'import json,sys; r=json.load(sys.stdin); assert r["ended"]["moved"] == 1'

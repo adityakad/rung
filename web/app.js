@@ -71,7 +71,11 @@ async function act(work) {
 }
 const see = () => { const b = $("#board").getBoundingClientRect(); if (innerWidth <= 800 && (b.top < -b.height * 0.35 || b.top > innerHeight * 0.4)) $(".board").scrollIntoView({ behavior: "smooth", block: "center" }); };
 $("#next").addEventListener("click", () => act(async () => { if (state.over) return fresh(); see(); await pass(await mine("/night", { day: state.day })); }));
-for (const [id, keep] of [["#keep", true], ["#skip", false]]) $(id).addEventListener("click", () => act(async () => { see(); await pass(await mine("/week", { day: state.day, keep })); }));
+for (const [id, keep] of [["#keep", true], ["#skip", false]]) $(id).addEventListener("click", () => act(async () => {
+  see(); const b = $("#banner"), slow = setTimeout(() => { b.textContent = keep ? "Being very good" : "Putting your feet up"; b.classList.add("show"); }, 350); let r;
+  try { r = await mine("/week", { day: state.day, keep }); } finally { clearTimeout(slow); b.classList.remove("show"); }
+  await pass(r);
+}));
 $("#again").addEventListener("click", () => act(async () => { await fresh(); scrollTo({ top: 0, behavior: "smooth" }); }));
 
 /* ---------- cheating ---------- */

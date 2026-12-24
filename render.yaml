@@ -1,0 +1,15 @@
+# Render Blueprint: New > Blueprint, pick this repo. There are no keys or settings to fill in.
+services:
+  - type: web
+    name: rung
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python -m rung.people # makes the 2,999 simulated players once, here
+    startCommand: uvicorn rung.server:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    autoDeployTrigger: checksPass # wait for GitHub Actions
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: FORWARDED_ALLOW_IPS # Render's proxy passes on each visitor's address, which the per-visitor limit needs
+        value: "*"
